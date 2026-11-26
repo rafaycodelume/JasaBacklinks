@@ -51,7 +51,7 @@ const getClientEmailHtml = ({
           })}
         </td>
       </tr>
-    `
+    `,
     )
     .join("");
 
@@ -201,7 +201,7 @@ const getClientEmailHtml = ({
                       </td>
                       <td width="2%"></td>
                       <td width="32%" align="center" style="background-color: #ffffff; border: 1px solid #dadce0; border-radius: 12px; padding: 12px 6px;">
-                        <a href="https://t.me/SEOHUBLTD" style="text-decoration: none; display: block;">
+                        <a href="https://t.me/Jasa_Backlinks" style="text-decoration: none; display: block;">
                           <span style="display: block; font-size: 10px; color: #5f6368; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px;">Telegram Agency</span>
                           <span style="display: block; font-size: 12px; color: #1a73e8; font-weight: 700; margin-top: 4px;">@SEOHUBLTD</span>
                         </a>
@@ -270,7 +270,7 @@ const getAdminEmailHtml = ({
           })}
         </td>
       </tr>
-    `
+    `,
     )
     .join("");
 
@@ -552,7 +552,16 @@ const getContactClientHtml = ({ fullName, message }) => {
 };
 
 // 4. CONTACT FORM - ADMIN DISPATCH TEMPLATE (Signature Jasa Backlinks Theme)
-const getContactAdminHtml = ({ enquiryType, fullName, email, contactPlatform, contactHandle, volumeTier, websiteUrl, message }) => {
+const getContactAdminHtml = ({
+  enquiryType,
+  fullName,
+  email,
+  contactPlatform,
+  contactHandle,
+  volumeTier,
+  websiteUrl,
+  message,
+}) => {
   return `
   <!DOCTYPE html>
   <html>
@@ -697,5 +706,5 @@ module.exports = {
   getClientEmailHtml,
   getAdminEmailHtml,
   getContactAdminHtml,
-  getContactClientHtml
+  getContactClientHtml,
 };
