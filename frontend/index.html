@@ -34,6 +34,9 @@
       #root {
         min-height: 100vh;
       }
+      #root:not([data-app-ready="true"]) {
+        visibility: hidden;
+      }
     </style>
 
     <meta
