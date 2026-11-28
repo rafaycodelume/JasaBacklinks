@@ -12,6 +12,12 @@ const siteUrl = (
   process.env.VITE_SITE_URL ||
   "https://www.jasabacklinks.net"
 ).replace(/\/$/, "");
+const configuredBackendUrl =
+  env.VITE_BACKEND_URL || process.env.VITE_BACKEND_URL || "";
+const backendUrl = /^https?:\/\//i.test(configuredBackendUrl) &&
+  !/localhost|127\.0\.0\.1/i.test(configuredBackendUrl)
+  ? configuredBackendUrl.replace(/\/$/, "")
+  : "https://jasabacklinks.onrender.com";
 const sitemap = await readFile(
   path.join(root, "public", "sitemap.xml"),
   "utf8",
@@ -19,6 +25,27 @@ const sitemap = await readFile(
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
   ([, location]) => new URL(location),
 );
+
+const blogResponse = await fetch(`${backendUrl}/api/blogs`, {
+  signal: AbortSignal.timeout(60_000),
+});
+if (!blogResponse.ok) {
+  throw new Error(
+    `Could not load published blogs for prerendering: HTTP ${blogResponse.status}`,
+  );
+}
+const blogPayload = await blogResponse.json();
+if (!Array.isArray(blogPayload)) {
+  throw new Error("The blog API returned an invalid response during prerendering.");
+}
+const blogPosts = blogPayload.filter(
+  (post) => post?.status === "published" && typeof post.slug === "string",
+);
+for (const post of blogPosts) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(post.slug)) {
+    throw new Error(`Published blog has an invalid URL slug: ${post.slug}`);
+  }
+}
 
 if (
   sitemapUrls.length === 0 ||
@@ -32,6 +59,9 @@ if (
 const routes = new Set(
   sitemapUrls.map((url) => url.pathname.replace(/\/$/, "") || "/"),
 );
+for (const post of blogPosts) {
+  routes.add(`/blog/${encodeURIComponent(post.slug)}`);
+}
 for (const service of SERVICE_PAGES_DATA) {
   routes.add(`/services/${service.slug}`);
 }
@@ -96,6 +126,38 @@ const escapeHtml = (value) =>
     return entities[character];
   });
 
+const plainText = (value = "") =>
+  String(value)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+
+function safeBlogHtml(value = "") {
+  return String(value)
+    .replace(/<(script|style|iframe|object|embed|form|svg|math)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "")
+    .replace(/<(script|style|iframe|object|embed|form|svg|math)\b[^>]*\/?>/gi, "")
+    .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/\s+(href|src)\s*=\s*(["'])\s*(?:javascript|vbscript):[\s\S]*?\2/gi, "")
+    .replace(/\s+src\s*=\s*(["'])data:image\/[\s\S]*?\1/gi, "");
+}
+
+function getPostRoute(route) {
+  if (!route.startsWith("/blog/")) return null;
+  let slug;
+  try {
+    slug = decodeURIComponent(route.slice("/blog/".length));
+  } catch {
+    return null;
+  }
+  return blogPosts.find((post) => post.slug === slug) || null;
+}
+
 function getRouteContent(route) {
   if (route === "/") {
     return {
@@ -131,6 +193,56 @@ function getRouteContent(route) {
           <p>Compare our ${SERVICE_PAGES_DATA.length} link building services, review their features, and choose a package.</p>
           <ul>${SERVICE_PAGES_DATA.map((service) => `<li><article><h2><a href="/services/${encodeURIComponent(service.slug)}">${escapeHtml(service.name)}</a></h2><p>${escapeHtml(service.desc)}</p><p>${escapeHtml(service.metric)} · Starting at $${service.price.toFixed(2)} per ${escapeHtml(service.unitLabel)}</p></article></li>`).join("")}</ul>
         </main>`,
+    };
+  }
+
+  if (route === "/blog") {
+    const cards = blogPosts
+      .map((post) => {
+        const title = post.seoTitle || post.title;
+        const excerpt = plainText(post.excerpt || post.title);
+        return `<article><h2><a href="/blog/${encodeURIComponent(post.slug)}">${escapeHtml(title)}</a></h2><p>${escapeHtml(excerpt)}</p><p>${escapeHtml(post.publishedAt || "")}${post.readTime ? ` · ${escapeHtml(post.readTime)}` : ""}</p></article>`;
+      })
+      .join("\n");
+    return {
+      ...staticPages[route],
+      content: `<main><nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; Blog</nav><h1>SEO &amp; Authority Link Building Blog</h1><p>Guides, case studies, and practical insights from Jasa Backlinks.</p><section>${cards}</section></main>`,
+    };
+  }
+
+  const post = getPostRoute(route);
+  if (post) {
+    const title = `${post.seoTitle || post.title} | Jasa Backlinks Blog`;
+    const description = plainText(post.excerpt || post.title).slice(0, 300);
+    const articleUrl = `${siteUrl}/blog/${encodeURIComponent(post.slug)}`;
+    const imageUrl = /^https:\/\//i.test(post.image || "") ? post.image : undefined;
+    const tags = Array.isArray(post.tags) ? post.tags.join(", ") : "";
+    const publishedAt = post.publishedAt || post.createdAt;
+    return {
+      title,
+      description,
+      content: `<main><nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <a href="/blog">Blog</a> &gt; ${escapeHtml(post.title)}</nav><article><header><p>${escapeHtml(post.category || "Blog")}${publishedAt ? ` · ${escapeHtml(String(publishedAt).slice(0, 10))}` : ""}</p><h1>${escapeHtml(post.title)}</h1>${post.author ? `<p>By ${escapeHtml(post.author)}</p>` : ""}<p>${escapeHtml(description)}</p>${imageUrl ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(post.imageAlt || post.title)}" loading="eager" style="max-width:100%;height:auto">` : ""}</header><div>${safeBlogHtml(post.content || "")}</div></article></main>`,
+      schema: {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+        headline: post.seoTitle || post.title,
+        description,
+        ...(imageUrl ? { image: [imageUrl] } : {}),
+        ...(publishedAt ? { datePublished: publishedAt } : {}),
+        ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+        ...(tags ? { keywords: tags } : {}),
+        author: {
+          "@type": "Person",
+          name: post.author || "Jasa Backlinks Editorial Team",
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Jasa Backlinks (SeoHub Ltd)",
+          url: siteUrl,
+        },
+      },
+      isArticle: true,
     };
   }
 
@@ -209,13 +321,14 @@ const template = await readFile(
 );
 
 for (const route of routes) {
-  const { title, description, content, schema } = getRouteContent(route);
+  const { title, description, content, schema, isArticle } =
+    getRouteContent(route);
   const canonicalUrl = `${siteUrl}${route === "/" ? "" : route}`;
   const metaTags = [
     `<title data-rh="true">${escapeHtml(title)}</title>`,
     `<meta data-rh="true" name="description" content="${escapeHtml(description)}">`,
     `<link data-rh="true" rel="canonical" href="${escapeHtml(canonicalUrl)}">`,
-    `<meta data-rh="true" property="og:type" content="website">`,
+    `<meta data-rh="true" property="og:type" content="${isArticle ? "article" : "website"}">`,
     `<meta data-rh="true" property="og:title" content="${escapeHtml(title)}">`,
     `<meta data-rh="true" property="og:description" content="${escapeHtml(description)}">`,
     `<meta data-rh="true" property="og:url" content="${escapeHtml(canonicalUrl)}">`,
@@ -253,3 +366,16 @@ for (const route of routes) {
   await writeFile(outputPath, html);
   console.log(`Prerendered ${route}`);
 }
+
+const sitemapEntries = new Map(
+  sitemapUrls.map((url) => [url.href.replace(/\/$/, ""), url.href]),
+);
+for (const post of blogPosts) {
+  const articleUrl = `${siteUrl}/blog/${encodeURIComponent(post.slug)}`;
+  sitemapEntries.set(articleUrl, articleUrl);
+}
+const generatedSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...sitemapEntries.values()]
+  .map((url) => `  <url><loc>${escapeHtml(url)}</loc></url>`)
+  .join("\n")}\n</urlset>\n`;
+await writeFile(path.join(outputDirectory, "sitemap.xml"), generatedSitemap);
+console.log(`Generated sitemap with ${sitemapEntries.size} URLs`);
