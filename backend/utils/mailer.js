@@ -1,4 +1,5 @@
 const axios = require("axios");
+const nodemailer = require("nodemailer");
 const {
   getAdminEmailHtml,
   getClientEmailHtml,
@@ -7,11 +8,46 @@ const {
 } = require("../templates/emailTemplates");
 
 const RESEND_API_URL = "https://api.resend.com/emails";
+let smtpTransporter;
 
-async function sendMailOverAPI({ from, to, replyTo, subject, html }) {
-  const apiKey = (process.env.RESEND_API_KEY || process.env.SMTP_PASS || "").trim();
+function getSmtpTransporter() {
+  const host = process.env.SMTP_HOST?.trim();
+  const port = Number(process.env.SMTP_PORT || 587);
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+  const hasSmtpSetting = Boolean(host || user || pass);
+
+  if (!hasSmtpSetting) return null;
+  if (!host || !user || !pass || !Number.isInteger(port) || port <= 0) {
+    throw new Error(
+      "SMTP configuration is incomplete. Set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS.",
+    );
+  }
+
+  if (!smtpTransporter) {
+    smtpTransporter = nodemailer.createTransport({
+      host,
+      port,
+      secure: port === 465,
+      requireTLS: port === 587,
+      auth: { user, pass },
+    });
+  }
+  return smtpTransporter;
+}
+
+async function sendMail({ from, to, replyTo, subject, html }) {
+  const transporter = getSmtpTransporter();
+  if (transporter) {
+    await transporter.sendMail({ from, to, replyTo, subject, html });
+    return;
+  }
+
+  const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
-    throw new Error("Missing RESEND_API_KEY in backend environment.");
+    throw new Error(
+      "Email is not configured. Set Google Workspace SMTP credentials or RESEND_API_KEY.",
+    );
   }
 
   await axios.post(
@@ -30,7 +66,7 @@ async function sendOrderEmailsIfReady(orderDoc) {
   if (!orderDoc?.customer?.email || orderDoc.emailsDispatched) return;
 
   const senderEmail = (
-    process.env.SENDER_EMAIL || "hello@jasabacklinks.net"
+    process.env.SENDER_EMAIL || process.env.SMTP_USER || "hello@jasabacklinks.net"
   ).trim();
   const adminEmail = (process.env.ADMIN_EMAIL || senderEmail).trim();
   const emailData = {
@@ -43,14 +79,14 @@ async function sendOrderEmailsIfReady(orderDoc) {
   };
 
   await Promise.all([
-    sendMailOverAPI({
+    sendMail({
       from: senderEmail,
       to: orderDoc.customer.email,
       replyTo: senderEmail,
       subject: `Order received — ${orderDoc.transactionId}`,
       html: getClientEmailHtml(emailData),
     }),
-    sendMailOverAPI({
+    sendMail({
       from: senderEmail,
       to: adminEmail,
       replyTo: orderDoc.customer.email,
@@ -78,7 +114,7 @@ function escapeHtml(value = "") {
 
 async function sendContactEnquiry(enquiry) {
   const senderEmail = (
-    process.env.SENDER_EMAIL || "hello@jasabacklinks.net"
+    process.env.SENDER_EMAIL || process.env.SMTP_USER || "hello@jasabacklinks.net"
   ).trim();
   const adminEmail = (process.env.ADMIN_EMAIL || senderEmail).trim();
   const safeEnquiry = Object.fromEntries(
@@ -86,14 +122,14 @@ async function sendContactEnquiry(enquiry) {
   );
 
   await Promise.all([
-    sendMailOverAPI({
+    sendMail({
       from: senderEmail,
       to: adminEmail,
       replyTo: enquiry.email,
       subject: "New contact enquiry — Jasa Backlinks",
       html: getContactAdminHtml(safeEnquiry),
     }),
-    sendMailOverAPI({
+    sendMail({
       from: senderEmail,
       to: enquiry.email,
       replyTo: senderEmail,
