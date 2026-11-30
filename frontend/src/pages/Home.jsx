@@ -48,8 +48,8 @@ function readBoomFiReturnState() {
 const TEAM_CONTACTS = {
   whatsappUrl: "https://wa.me/447598789693",
   whatsappLabel: "+44 7598789693",
-  telegramUrl: "https://t.me/SEOHUBLTD",
-  telegramLabel: "@SEOHUBLTD",
+  telegramUrl: "https://t.me/Jasa_Backlinks",
+  telegramLabel: "@Jasa_Backlinks",
   supportEmail: "hello@jasabacklinks.net",
 };
 

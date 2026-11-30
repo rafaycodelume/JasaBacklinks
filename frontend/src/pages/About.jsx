@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 const TEAM_CONTACTS = {
   whatsappUrl: "https://wa.me/447598789693",
   whatsappLabel: "+44 7598789693",
-  telegramUrl: "https://t.me/SEOHUBLTD",
-  telegramLabel: "@SEOHUBLTD",
-  supportEmail: "jasa-backlinks@seohubltd.com",
+  telegramUrl: "https://t.me/Jasa_Backlinks",
+  telegramLabel: "@Jasa_Backlinks",
+  supportEmail: "jasa-backlinks@Jasa_Backlinks.com",
 };
 
 export default function About() {
@@ -141,7 +141,7 @@ export default function About() {
               Explore Our 12 Services →
             </Link>
             <Link
-              to="https://seohubltd.com/contact"
+              to="https://Jasa_Backlinks.com/contact"
               className="gw-font-display w-full sm:w-auto px-7 h-[48px] sm:h-[52px] rounded-full border border-[#dadce0] bg-white hover:bg-[#f8f9fa] text-[#202124] text-[14.5px] sm:text-[15px] font-medium flex items-center justify-center transition-all"
             >
               Contact SeoHub Ltd Desk

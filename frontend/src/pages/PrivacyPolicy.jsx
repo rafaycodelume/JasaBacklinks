@@ -201,10 +201,10 @@ export default function PrivacyPolicy() {
                         SeoHub Ltd Privacy & Compliance Desk
                       </span>
                       <a
-                        href="mailto:jasa-backlinks@seohubltd.com"
+                        href="mailto:jasa-backlinks@Jasa_Backlinks.com"
                         className="gw-font-display text-[15px] font-semibold text-[#1a73e8] hover:underline"
                       >
-                        jasa-backlinks@seohubltd.com
+                        jasa-backlinks@Jasa_Backlinks.com
                       </a>
                     </div>
                     <Link

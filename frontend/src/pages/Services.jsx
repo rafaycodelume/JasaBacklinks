@@ -127,8 +127,8 @@ function readBoomFiReturnState() {
 const TEAM_CONTACTS = {
   whatsappUrl: "https://wa.me/447598789693",
   whatsappLabel: "+44 7598789693",
-  telegramUrl: "https://t.me/SEOHUBLTD",
-  telegramLabel: "@SEOHUBLTD",
+  telegramUrl: "https://t.me/Jasa_Backlinks",
+  telegramLabel: "@Jasa_Backlinks",
   supportEmail: "hello@jasabacklinks.net",
 };
 
@@ -756,11 +756,10 @@ export default function Services() {
     ) {
       return Object.fromEntries(
         Object.entries(boomfiReturn.savedOrder.cart).map(([id, qty]) => {
-          const minQty =
-            id.startsWith("guestpost_")
-              ? 1
-              : SERVICE_PAGES_DATA.find((service) => service.id === id)
-                  ?.minQty || 50;
+          const minQty = id.startsWith("guestpost_")
+            ? 1
+            : SERVICE_PAGES_DATA.find((service) => service.id === id)?.minQty ||
+              50;
           return [id, Math.max(Number(qty) || minQty, minQty)];
         }),
       );
@@ -783,12 +782,11 @@ export default function Services() {
     boomfiReturn.savedOrder?.status === "paid" &&
     Number.isFinite(boomfiReturn.savedOrder.verifiedAt);
   const returnPayment = isPaymentRecovered
-      ? {
-          transactionId: boomfiReturn.savedOrder.transactionId,
-          method:
-            boomfiReturn.savedOrder.method || "BoomFi Crypto Gateway",
-        }
-      : null;
+    ? {
+        transactionId: boomfiReturn.savedOrder.transactionId,
+        method: boomfiReturn.savedOrder.method || "BoomFi Crypto Gateway",
+      }
+    : null;
 
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(
     Boolean(returnPayment),
@@ -992,7 +990,10 @@ export default function Services() {
         status: "paid",
       });
     } catch (storageError) {
-      console.error("Could not persist completed payment for recovery:", storageError);
+      console.error(
+        "Could not persist completed payment for recovery:",
+        storageError,
+      );
     }
     setCompletedPayment({ transactionId, method });
     setIsOrderModalOpen(true);

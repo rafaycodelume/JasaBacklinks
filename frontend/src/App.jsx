@@ -6,7 +6,11 @@ import {
   useLocation,
 } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import { readPendingPayment, savePendingPayment, clearPendingPayment } from "./utils/pendingPayment";
+import {
+  readPendingPayment,
+  savePendingPayment,
+  clearPendingPayment,
+} from "./utils/pendingPayment";
 import SEO from "./components/SEO";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -28,8 +32,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const AdminBlog = lazy(() => import("./pages/AdminBlog"));
 
 const SITE_URL =
-  import.meta.env.VITE_SITE_URL ||
-  "https://www.jasabacklinks.net";
+  import.meta.env.VITE_SITE_URL || "https://www.jasabacklinks.net";
 
 const PAYMENT_API_BASE = import.meta.env.PROD
   ? ""
@@ -62,7 +65,9 @@ function PaymentRecoveryManager() {
         );
         if (!response.ok) {
           if (response.status !== 404) {
-            throw new Error(`Payment recovery failed with HTTP ${response.status}.`);
+            throw new Error(
+              `Payment recovery failed with HTTP ${response.status}.`,
+            );
           }
           return;
         }
@@ -87,12 +92,16 @@ function PaymentRecoveryManager() {
         const paymentWasAlreadyVerified = pendingPayment.status === "paid";
         if (
           active &&
-          (window.location.pathname !== targetPath || !paymentWasAlreadyVerified)
+          (window.location.pathname !== targetPath ||
+            !paymentWasAlreadyVerified)
         ) {
           window.location.replace(`${targetPath}?payment_recovery=1`);
         }
       } catch (error) {
-        console.error("Could not verify a pending payment for recovery:", error);
+        console.error(
+          "Could not verify a pending payment for recovery:",
+          error,
+        );
       } finally {
         checking = false;
       }
@@ -217,7 +226,7 @@ function RouteTitleManager() {
     legalName: "SeoHub Ltd",
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
-    email: "jasa-backlinks@seohubltd.com",
+    email: "jasa-backlinks@Jasa_Backlinks.com",
     description:
       "Enterprise PBN and high-authority DA/DR 50+ link building infrastructure across .COM, .ID regional, and .EDU/.GOV domains.",
     parentOrganization: {
@@ -230,7 +239,7 @@ function RouteTitleManager() {
       {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: "jasa-backlinks@seohubltd.com",
+        email: "jasa-backlinks@Jasa_Backlinks.com",
         telephone: "+62-812-3456-7890",
         availableLanguage: ["English", "Indonesian"],
       },
@@ -442,9 +451,7 @@ export default function App() {
         <div className="min-h-screen flex flex-col">
           <Header />
           <main className="flex-grow">
-            <Suspense
-              fallback={<PageLoader />}
-            >
+            <Suspense fallback={<PageLoader />}>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/services" element={<Services />} />
