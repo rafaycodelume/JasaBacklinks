@@ -203,7 +203,7 @@ const getClientEmailHtml = ({
                       <td width="32%" align="center" style="background-color: #ffffff; border: 1px solid #dadce0; border-radius: 12px; padding: 12px 6px;">
                         <a href="https://t.me/Jasa_Backlinks" style="text-decoration: none; display: block;">
                           <span style="display: block; font-size: 10px; color: #5f6368; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px;">Telegram Agency</span>
-                          <span style="display: block; font-size: 12px; color: #1a73e8; font-weight: 700; margin-top: 4px;">@SEOHUBLTD</span>
+                          <span style="display: block; font-size: 12px; color: #1a73e8; font-weight: 700; margin-top: 4px;">@Jasa_Backlinks</span>
                         </a>
                       </td>
                       <td width="2%"></td>

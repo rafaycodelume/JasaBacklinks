@@ -366,6 +366,10 @@ exports.submitOrderDetails = async (req, res) => {
     return res.json({
       success: true,
       message: "Order recorded securely in MongoDB.",
+      transactionId: orderDoc.transactionId,
+      eventId: orderDoc.transactionId,
+      value: orderDoc.totalAmount,
+      currency: "USD",
     });
   } catch (error) {
     return res.status(500).json({ success: false, error: error.message });
