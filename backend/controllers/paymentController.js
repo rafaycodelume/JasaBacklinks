@@ -370,6 +370,12 @@ exports.submitOrderDetails = async (req, res) => {
       eventId: orderDoc.transactionId,
       value: orderDoc.totalAmount,
       currency: "USD",
+      items: (orderDoc.packages || []).map((pkg) => ({
+        item_id: String(pkg.id || ""),
+        item_name: String(pkg.name || ""),
+        price: Number(pkg.price || 0),
+        quantity: Number(pkg.qty || 1),
+      })),
     });
   } catch (error) {
     return res.status(500).json({ success: false, error: error.message });

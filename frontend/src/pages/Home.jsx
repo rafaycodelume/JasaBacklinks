@@ -10,7 +10,7 @@ import {
 } from "@stripe/react-stripe-js";
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import axios from "axios";
-import { trackMetaPurchase } from "../utils/metaPixel";
+import { pushGa4Purchase, trackMetaPurchase } from "../utils/metaPixel";
 import { SERVICE_PAGES_DATA } from "../data/serviceCatalog";
 import {
   getGuestPostingItem,
@@ -506,6 +506,7 @@ function OrderOnboardingFlowModal({
         );
       }
       trackMetaPurchase(data);
+      pushGa4Purchase(data);
       clearPendingPayment();
       setIsStep3ThankYou(true);
     } catch (err) {
