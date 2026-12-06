@@ -236,8 +236,7 @@ function BlogPostContent({ slug }) {
   } | Jasa Backlinks Blog`;
   const seoDescription = post.excerpt || post.title;
   const siteOrigin = (
-    import.meta.env.VITE_SITE_URL ||
-    "https://www.jasabacklinks.net"
+    import.meta.env.VITE_SITE_URL || "https://www.jasabacklinks.net"
   ).replace(/\/$/, "");
   const articleUrl = `${siteOrigin}/blog/${post.slug}`;
   const blogSchema = {
@@ -263,7 +262,7 @@ function BlogPostContent({ slug }) {
     },
     publisher: {
       "@type": "Organization",
-      name: "Jasa Backlinks (SeoHub Ltd)",
+      name: "Jasa Backlinks (Digital Goal)",
       url: siteOrigin,
     },
   };
@@ -448,7 +447,7 @@ function BlogPostContent({ slug }) {
                     {post.author || "SeoHub Technical Team"}
                   </span>
                   <span className="text-[10.5px] font-semibold bg-[#e8f0fe] text-[#1a73e8] border border-[#d2e3fc] px-2.5 py-0.2 rounded-full">
-                    SeoHub Ltd
+                    Digital Goal
                   </span>
                 </div>
                 <span className="block text-[12.5px] text-[#5f6368]">
@@ -600,7 +599,7 @@ function BlogPostContent({ slug }) {
                   </Link>
                 </div>
 
-                {/* Author Bio & SeoHub Ltd Editorial Verification Box */}
+                {/* Author Bio & Digital Goal Editorial Verification Box */}
                 <div className="mt-10 p-6 sm:p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e8eaed] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
                   <div className="flex items-start gap-4">
                     <div className="w-13 h-13 rounded-full bg-gradient-to-br from-[#1a73e8] to-[#1557b0] text-white font-bold text-[14px] flex items-center justify-center shrink-0 shadow-sm border-2 border-white ring-2 ring-[#d2e3fc]">
@@ -625,8 +624,8 @@ function BlogPostContent({ slug }) {
                       </h2>
                       <p className="text-[13px] text-[#5f6368] leading-relaxed mt-1 max-w-[520px]">
                         {post.authorRole || "Senior Link Strategist"} at{" "}
-                        <strong className="text-[#202124]">SeoHub Ltd</strong>.
-                        Specialising in Class-C IP isolated PBN architecture,
+                        <strong className="text-[#202124]">Digital Goal</strong>
+                        . Specialising in Class-C IP isolated PBN architecture,
                         regional APAC ccTLD rankings, and enterprise E-E-A-T
                         link building.
                       </p>
@@ -886,7 +885,7 @@ function BlogPostContent({ slug }) {
 
                     <div className="px-6 py-4 border-t border-[#f1f3f4] flex items-center justify-between text-[12.5px]">
                       <span className="font-medium text-[#3c4043]">
-                        {rel.author || "SeoHub Ltd"}
+                        {rel.author || "Digital Goal"}
                       </span>
                       <span className="font-semibold text-[#1a73e8]">
                         Read Guide →

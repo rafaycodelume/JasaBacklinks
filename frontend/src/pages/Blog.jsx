@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-const BACKEND_URL =
-  import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
 
 // eslint-disable-next-line react-refresh/only-export-components -- shared fallback data is used by blog detail and admin pages.
 export const FALLBACK_BLOGS = [
@@ -28,7 +27,7 @@ export const FALLBACK_BLOGS = [
       <p>Modern search algorithms evaluate both topical relevance and domain-level trust signals. When your target URL receives a dofollow contextual link directly from the homepage of an aged <strong>Moz DA 50+ and Ahrefs DR 50+</strong> domain, the link equity passes with minimal crawl decay.</p>
       <blockquote>Root-level homepage placements pass up to 4x more direct PageRank equity compared to unlinked inner archive pages.</blockquote>
       <h2>Zero-Footprint Network Architecture</h2>
-      <p>At Jasa Backlinks (operated by SeoHub Ltd), every domain in our inventory is isolated across independent Class-C IP blocks, unique WHOIS records, and custom CMS themes. This ensures 100% natural link velocity for agencies and enterprise brands.</p>
+      <p>At Jasa Backlinks (operated by Digital Goal), every domain in our inventory is isolated across independent Class-C IP blocks, unique WHOIS records, and custom CMS themes. This ensures 100% natural link velocity for agencies and enterprise brands.</p>
       <ul>
         <li><strong>Contextual Relevance:</strong> Every placement includes a 400–600 word niche-aligned article.</li>
         <li><strong>Low Outbound Links (OBL):</strong> Strictly capped outbound links preserve maximum PageRank flow.</li>
@@ -40,7 +39,8 @@ export const FALLBACK_BLOGS = [
   },
   {
     id: "blog-2",
-    title: "Dominating Google.co.id: The Complete Guide to Regional .ID & .CO.ID Backlinks",
+    title:
+      "Dominating Google.co.id: The Complete Guide to Regional .ID & .CO.ID Backlinks",
     slug: "dominating-google-co-id-regional-id-backlinks-guide",
     category: "Regional .ID SEO",
     readTime: "5 min read",
@@ -68,7 +68,8 @@ export const FALLBACK_BLOGS = [
   },
   {
     id: "blog-3",
-    title: "How .EDU & .GOV Authority Backlinks Boost E-E-A-T and AI Overview Citations",
+    title:
+      "How .EDU & .GOV Authority Backlinks Boost E-E-A-T and AI Overview Citations",
     slug: "edu-gov-backlinks-eeat-ai-overview-citations",
     category: "EDU & GOV Authority",
     readTime: "7 min read",
@@ -91,7 +92,8 @@ export const FALLBACK_BLOGS = [
   },
   {
     id: "blog-4",
-    title: "Case Study: Scaling a Fintech Brand from Page 3 to Top 3 with 1,050 Mixed Placements",
+    title:
+      "Case Study: Scaling a Fintech Brand from Page 3 to Top 3 with 1,050 Mixed Placements",
     slug: "case-study-scaling-fintech-brand-top-3-rankings",
     category: "Case Studies",
     readTime: "8 min read",
@@ -119,7 +121,8 @@ export const FALLBACK_BLOGS = [
   },
   {
     id: "blog-5",
-    title: "Sidebar Blogroll vs. Contextual Homepage Posts: Which Link Type Should You Choose?",
+    title:
+      "Sidebar Blogroll vs. Contextual Homepage Posts: Which Link Type Should You Choose?",
     slug: "sidebar-blogroll-vs-contextual-homepage-posts-comparison",
     category: "PBN Strategy",
     readTime: "5 min read",
@@ -143,7 +146,8 @@ export const FALLBACK_BLOGS = [
   },
   {
     id: "blog-6",
-    title: "White-Label Link Building for SEO Agencies: How to Automate Client Reporting",
+    title:
+      "White-Label Link Building for SEO Agencies: How to Automate Client Reporting",
     slug: "white-label-link-building-for-seo-agencies-guide",
     category: "Case Studies",
     readTime: "6 min read",
@@ -331,7 +335,7 @@ export default function Blog() {
               "✓ Lab-Tested Link Strategies",
               "✓ Verified DA/DR 50+ Case Studies",
               "✓ Google.co.id & Global SERPs",
-              "✓ Published by SeoHub Ltd Engineers",
+              "✓ Published by Digital Goal Engineers",
             ].map((pill, i) => (
               <span
                 key={i}
@@ -733,7 +737,7 @@ export default function Blog() {
                   </h2>
                   <p className="text-[13px] text-[#5f6368]">
                     Written and peer-reviewed by technical SEO specialists at
-                    SeoHub Ltd.
+                    Digital Goal.
                   </p>
                 </div>
 

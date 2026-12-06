@@ -7,7 +7,7 @@ export default function TermsOfService() {
       number: "01",
       title: "Agreement to Terms & Service Scope",
       content: [
-        "These Terms of Service constitute a legally binding agreement between you ('Client', 'Agency', or 'Buyer') and Jasa Backlinks, operating under SeoHub Ltd ('Company', 'we', or 'us').",
+        "These Terms of Service constitute a legally binding agreement between you ('Client', 'Agency', or 'Buyer') and Jasa Backlinks, operating under Digital Goal ('Company', 'we', or 'us').",
         "By accessing our platform, configuring packages in our interactive bulk calculator, or submitting an order via Stripe, PayPal, or BoomFi Crypto, you agree to be bound by these Terms.",
       ],
     },
@@ -60,7 +60,7 @@ export default function TermsOfService() {
       number: "06",
       title: "Corporate Operations & Support Contact",
       content: [
-        "Jasa Backlinks is operated and managed by SeoHub Ltd. For billing enquiries, custom agency SLA agreements, or order modifications, please contact our team:",
+        "Jasa Backlinks is operated and managed by Digital Goal. For billing enquiries, custom agency SLA agreements, or order modifications, please contact our team:",
       ],
     },
   ];
@@ -197,7 +197,7 @@ export default function TermsOfService() {
                   <div className="mt-4 p-4 rounded-[16px] bg-[#f8fbff] border border-[#d2e3fc] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <span className="block text-[11.5px] font-semibold uppercase text-[#5f6368]">
-                        SeoHub Ltd Legal & Billing Desk
+                        Digital Goal Legal & Billing Desk
                       </span>
                       <a
                         href="mailto:jasa-backlinks@Jasa_Backlinks.com"

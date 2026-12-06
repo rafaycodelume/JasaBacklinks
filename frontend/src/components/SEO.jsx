@@ -5,7 +5,7 @@ const SITE_URL =
 
 export default function SEO({
   title = "Jasa Backlinks | SEO Link Building Services",
-  description = "Scale your Google rankings with Jasa Backlinks (by SeoHub Ltd). Verified DA/DR 50+ Homepage PBN Posts, Sidebar Blogrolls, .ID Regional, and .EDU/.GOV backlinks starting at $1/link.",
+  description = "Scale your Google rankings with Jasa Backlinks (by Digital Goal). Verified DA/DR 50+ Homepage PBN Posts, Sidebar Blogrolls, .ID Regional, and .EDU/.GOV backlinks starting at $1/link.",
   canonicalUrl = SITE_URL,
   ogImage = `${SITE_URL}/logo.png`,
   ogType = "website",

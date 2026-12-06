@@ -163,7 +163,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="text-[#1a73e8] font-medium hover:text-[#1557b0] transition-colors"
             >
-              SeoHub Ltd
+              Digital Goal
             </a>
           </div>
         </div>

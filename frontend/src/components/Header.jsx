@@ -370,7 +370,7 @@ export default function Header() {
                 Jasa Backlinks
               </span>
               <span className="text-[9px] font-medium text-[#5f6368] leading-tight tracking-[0.02em]">
-                Powered By <span className="text-[#1a73e8]">SeoHub Ltd</span>
+                Powered By <span className="text-[#1a73e8]">Digital Goal</span>
               </span>
             </span>
           </Link>

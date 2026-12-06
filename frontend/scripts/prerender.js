@@ -14,10 +14,11 @@ const siteUrl = (
 ).replace(/\/$/, "");
 const configuredBackendUrl =
   env.VITE_BACKEND_URL || process.env.VITE_BACKEND_URL || "";
-const backendUrl = /^https?:\/\//i.test(configuredBackendUrl) &&
+const backendUrl =
+  /^https?:\/\//i.test(configuredBackendUrl) &&
   !/localhost|127\.0\.0\.1/i.test(configuredBackendUrl)
-  ? configuredBackendUrl.replace(/\/$/, "")
-  : "https://jasabacklinks.onrender.com";
+    ? configuredBackendUrl.replace(/\/$/, "")
+    : "https://jasabacklinks.onrender.com";
 const sitemap = await readFile(
   path.join(root, "public", "sitemap.xml"),
   "utf8",
@@ -36,7 +37,9 @@ if (!blogResponse.ok) {
 }
 const blogPayload = await blogResponse.json();
 if (!Array.isArray(blogPayload)) {
-  throw new Error("The blog API returned an invalid response during prerendering.");
+  throw new Error(
+    "The blog API returned an invalid response during prerendering.",
+  );
 }
 const blogPosts = blogPayload.filter(
   (post) => post?.status === "published" && typeof post.slug === "string",
@@ -70,7 +73,7 @@ const staticPages = {
   "/": {
     title: "Jasa Backlinks | SEO Link Building Services",
     description:
-      "Scale your Google rankings with Jasa Backlinks (by SeoHub Ltd). Verified DA/DR 50+ Homepage PBN Posts, Sidebar Blogrolls, .ID Regional, and .EDU/.GOV backlinks starting at $1/link.",
+      "Scale your Google rankings with Jasa Backlinks (by Digital Goal). Verified DA/DR 50+ Homepage PBN Posts, Sidebar Blogrolls, .ID Regional, and .EDU/.GOV backlinks starting at $1/link.",
   },
   "/services": {
     title: "Services | Jasa Backlinks",
@@ -80,7 +83,7 @@ const staticPages = {
   "/about": {
     title: "About | Jasa Backlinks",
     description:
-      "Learn how Jasa Backlinks and SeoHub Ltd engineer footprint-free DA/DR 50+ private link infrastructure for global SEO agencies and enterprise brands.",
+      "Learn how Jasa Backlinks and Digital Goal engineer footprint-free DA/DR 50+ private link infrastructure for global SEO agencies and enterprise brands.",
   },
   "/contact": {
     title: "Contact | Jasa Backlinks",
@@ -90,17 +93,17 @@ const staticPages = {
   "/blog": {
     title: "SEO & Authority Link Building Blog | Jasa Backlinks",
     description:
-      "Read technical SEO guides, DA/DR 50+ PBN case studies, .ID regional ranking strategies, and .EDU/.GOV authority insights from SeoHub Ltd.",
+      "Read technical SEO guides, DA/DR 50+ PBN case studies, .ID regional ranking strategies, and .EDU/.GOV authority insights from Digital Goal.",
   },
   "/privacy": {
     title: "Privacy Policy | Jasa Backlinks",
     description:
-      "Read the Jasa Backlinks and SeoHub Ltd Privacy Policy, payment security standards, and strict white-label agency non-disclosure guarantees.",
+      "Read the Jasa Backlinks and Digital Goal Privacy Policy, payment security standards, and strict white-label agency non-disclosure guarantees.",
   },
   "/privacy-policy": {
     title: "Privacy Policy | Jasa Backlinks",
     description:
-      "Read the Jasa Backlinks and SeoHub Ltd Privacy Policy, payment security standards, and strict white-label agency non-disclosure guarantees.",
+      "Read the Jasa Backlinks and Digital Goal Privacy Policy, payment security standards, and strict white-label agency non-disclosure guarantees.",
   },
   "/terms": {
     title: "Terms of Service | Jasa Backlinks",
@@ -140,10 +143,19 @@ const plainText = (value = "") =>
 
 function safeBlogHtml(value = "") {
   return String(value)
-    .replace(/<(script|style|iframe|object|embed|form|svg|math)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "")
-    .replace(/<(script|style|iframe|object|embed|form|svg|math)\b[^>]*\/?>/gi, "")
+    .replace(
+      /<(script|style|iframe|object|embed|form|svg|math)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+      "",
+    )
+    .replace(
+      /<(script|style|iframe|object|embed|form|svg|math)\b[^>]*\/?>/gi,
+      "",
+    )
     .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/\s+(href|src)\s*=\s*(["'])\s*(?:javascript|vbscript):[\s\S]*?\2/gi, "")
+    .replace(
+      /\s+(href|src)\s*=\s*(["'])\s*(?:javascript|vbscript):[\s\S]*?\2/gi,
+      "",
+    )
     .replace(/\s+src\s*=\s*(["'])data:image\/[\s\S]*?\1/gi, "");
 }
 
@@ -215,7 +227,9 @@ function getRouteContent(route) {
     const title = `${post.seoTitle || post.title} | Jasa Backlinks Blog`;
     const description = plainText(post.excerpt || post.title).slice(0, 300);
     const articleUrl = `${siteUrl}/blog/${encodeURIComponent(post.slug)}`;
-    const imageUrl = /^https:\/\//i.test(post.image || "") ? post.image : undefined;
+    const imageUrl = /^https:\/\//i.test(post.image || "")
+      ? post.image
+      : undefined;
     const tags = Array.isArray(post.tags) ? post.tags.join(", ") : "";
     const publishedAt = post.publishedAt || post.createdAt;
     return {
@@ -238,7 +252,7 @@ function getRouteContent(route) {
         },
         publisher: {
           "@type": "Organization",
-          name: "Jasa Backlinks (SeoHub Ltd)",
+          name: "Jasa Backlinks (Digital Goal)",
           url: siteUrl,
         },
       },
@@ -374,7 +388,9 @@ for (const post of blogPosts) {
   const articleUrl = `${siteUrl}/blog/${encodeURIComponent(post.slug)}`;
   sitemapEntries.set(articleUrl, articleUrl);
 }
-const generatedSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...sitemapEntries.values()]
+const generatedSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
+  ...sitemapEntries.values(),
+]
   .map((url) => `  <url><loc>${escapeHtml(url)}</loc></url>`)
   .join("\n")}\n</urlset>\n`;
 await writeFile(path.join(outputDirectory, "sitemap.xml"), generatedSitemap);

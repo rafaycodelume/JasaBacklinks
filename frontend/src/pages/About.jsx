@@ -65,7 +65,7 @@ export default function About() {
     {
       number: "04",
       title: "Self-Serve Automation & White-Label Delivery",
-      desc: "Built by engineers at SeoHub Ltd to eliminate manual outreach delays. Calculate bulk pricing in real time, checkout via Card, PayPal, or Crypto, and receive unbranded reports.",
+      desc: "Built by engineers at Digital Goal to eliminate manual outreach delays. Calculate bulk pricing in real time, checkout via Card, PayPal, or Crypto, and receive unbranded reports.",
       tag: "Agency Ready",
       tagColor: "bg-[#f3e8fd] text-[#9334e6]",
     },
@@ -84,8 +84,8 @@ export default function About() {
     },
     {
       year: "2024",
-      title: "Consolidation Under SeoHub Ltd",
-      desc: "Unified our link-building operations, editorial teams, and technical SEO infrastructure under the corporate umbrella of SeoHub Ltd.",
+      title: "Consolidation Under Digital Goal",
+      desc: "Unified our link-building operations, editorial teams, and technical SEO infrastructure under the corporate umbrella of Digital Goal.",
     },
     {
       year: "2026",
@@ -115,7 +115,7 @@ export default function About() {
               <span className="w-2 h-2 rounded-full bg-[#34A853]" />
             </span>
             <span className="gw-font-text text-[11.5px] sm:text-[13px] font-medium text-[#3c4043] truncate">
-              About Jasa Backlinks • A Division of SeoHub Ltd
+              About Jasa Backlinks • A Division of Digital Goal
             </span>
           </div>
 
@@ -127,7 +127,7 @@ export default function About() {
           <p className="gw-font-text text-[14.5px] sm:text-[17px] md:text-[18.5px] text-[#5f6368] max-w-[720px] mx-auto leading-[1.6] mb-7 sm:mb-9 px-1">
             Jasa Backlinks is a premier SEO and private link infrastructure
             platform operating under{" "}
-            <strong className="text-[#202124]">SeoHub Ltd</strong>. We empower
+            <strong className="text-[#202124]">Digital Goal</strong>. We empower
             global SEO agencies, e-commerce brands, and enterprise marketing
             teams with verified DA/DR 50+ placements across .COM, .ID, .EDU, and
             .GOV networks.
@@ -144,7 +144,7 @@ export default function About() {
               to="https://Jasa_Backlinks.com/contact"
               className="gw-font-display w-full sm:w-auto px-7 h-[48px] sm:h-[52px] rounded-full border border-[#dadce0] bg-white hover:bg-[#f8f9fa] text-[#202124] text-[14.5px] sm:text-[15px] font-medium flex items-center justify-center transition-all"
             >
-              Contact SeoHub Ltd Desk
+              Contact Digital Goal Desk
             </Link>
           </div>
         </div>
@@ -181,7 +181,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* --- 3. OUR STORY & SEOHUB LTD INFRASTRUCTURE (2-COLUMN) --- */}
+      {/* --- 3. OUR STORY & Digital Goal INFRASTRUCTURE (2-COLUMN) --- */}
       <section className="w-full py-8 sm:py-16 px-4 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
           <div className="bg-white rounded-[24px] sm:rounded-[28px] border border-[#dadce0] shadow-[0_12px_36px_rgba(60,64,67,0.05)] overflow-hidden">
@@ -205,7 +205,7 @@ export default function About() {
                   Traditional link building is broken—plagued by slow manual
                   outreach, unverified domain metrics, footprint-heavy reseller
                   blogs, and opaque invoicing. Under the leadership of{" "}
-                  <strong className="text-[#202124]">SeoHub Ltd</strong>, we
+                  <strong className="text-[#202124]">Digital Goal</strong>, we
                   engineered Jasa Backlinks to give SEO professionals direct,
                   self-serve access to a privately owned, enterprise-grade
                   domain ecosystem.
@@ -248,7 +248,7 @@ export default function About() {
                       Corporate Profile
                     </span>
                     <h2 className="gw-font-display text-[20px] font-medium text-[#202124]">
-                      SeoHub Ltd
+                      Digital Goal
                     </h2>
                   </div>
                   <span className="text-[11.5px] font-semibold bg-[#e6f4ea] text-[#1e8e3e] border border-[#ceead6] px-3 py-1 rounded-full">

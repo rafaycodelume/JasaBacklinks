@@ -152,7 +152,7 @@ export default function Contact() {
               "● Live WhatsApp & Telegram Desk",
               "✓ 100% White-Label Agency Support",
               "✓ Custom Drip-Feed Planning",
-              "✓ Operated by SeoHub Ltd",
+              "✓ Operated by Digital Goal",
             ].map((pill, i) => (
               <span
                 key={i}
@@ -712,7 +712,7 @@ export default function Contact() {
                   <div className="flex justify-between items-center py-2 border-b border-[#f1f3f4]">
                     <span className="text-[#5f6368]">Parent Organisation</span>
                     <span className="font-semibold text-[#1a73e8]">
-                      SeoHub Ltd
+                      Digital Goal
                     </span>
                   </div>
                   <div className="flex justify-between items-center py-2 border-b border-[#f1f3f4]">
