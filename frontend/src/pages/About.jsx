@@ -5,7 +5,7 @@ const TEAM_CONTACTS = {
   whatsappLabel: "+44 7598789693",
   telegramUrl: "https://t.me/Jasa_Backlinks",
   telegramLabel: "@Jasa_Backlinks",
-  supportEmail: "jasa-backlinks@Jasa_Backlinks.com",
+  supportEmail: "hello@JasaBacklinks.net",
 };
 
 export default function About() {
@@ -126,10 +126,9 @@ export default function About() {
 
           <p className="gw-font-text text-[14.5px] sm:text-[17px] md:text-[18.5px] text-[#5f6368] max-w-[720px] mx-auto leading-[1.6] mb-7 sm:mb-9 px-1">
             Jasa Backlinks is a premier SEO and private link infrastructure
-            platform. We empower
-            global SEO agencies, e-commerce brands, and enterprise marketing
-            teams with verified DA/DR 50+ placements across .COM, .ID, .EDU, and
-            .GOV networks.
+            platform. We empower global SEO agencies, e-commerce brands, and
+            enterprise marketing teams with verified DA/DR 50+ placements across
+            .COM, .ID, .EDU, and .GOV networks.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-[340px] sm:max-w-none mx-auto">
@@ -203,9 +202,9 @@ export default function About() {
                 <p className="gw-font-text text-[14px] sm:text-[15.5px] text-[#5f6368] leading-[1.65]">
                   Traditional link building is broken—plagued by slow manual
                   outreach, unverified domain metrics, footprint-heavy reseller
-                  blogs, and opaque invoicing. We built Jasa Backlinks to give SEO professionals direct,
-                  self-serve access to a privately owned, enterprise-grade
-                  domain ecosystem.
+                  blogs, and opaque invoicing. We built Jasa Backlinks to give
+                  SEO professionals direct, self-serve access to a privately
+                  owned, enterprise-grade domain ecosystem.
                 </p>
                 <p className="gw-font-text text-[14px] sm:text-[15.5px] text-[#5f6368] leading-[1.65]">
                   Whether you are scaling a local Indonesian brand on{" "}
