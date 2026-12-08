@@ -1310,7 +1310,9 @@ function PackageEstimator() {
                   const isGuest = isGuestPostingService(service.id);
                   const isThailandIndonesiaSpecific =
                     service.type === "guest_posting" ||
-                    ["hp_post", "sidebar"].includes(service.id);
+                    ["hp_post", "sidebar", "rank_first_page"].includes(
+                      service.id,
+                    );
                   const qtyStep = getServiceQtyStep(service.id, minQty);
                   const serviceSliderStops = isGuest
                     ? GUEST_POSTING_SLIDER_STOPS

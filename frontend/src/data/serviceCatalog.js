@@ -754,7 +754,7 @@ export const SERVICE_PAGES_DATA = [
     shortSubtitle: "Thai-focused PBN homepage sidebar links",
     heroHeadline: "Thai-Focused Homepage Sidebar Link on",
     heroHighlight: "Our PBN Network.",
-    price: 3.0,
+    price: 5.0,
     unitLabel: "link",
     minQty: 50,
     metric: "DA/DR 50+",
@@ -763,7 +763,7 @@ export const SERVICE_PAGES_DATA = [
     badge: "Thai PBN Sidebar",
     badgeColor: "bg-[#e6f4ea] text-[#1e8e3e]",
     topAccent: "bg-[#34a853]",
-    desc: "A sitewide sidebar link on a domain in our own PBN network, selected for campaigns targeting Thailand. The link appears on the homepage and inner pages of that domain. $3 per link, minimum 50 links = $150 total.",
+    desc: "A sitewide sidebar link on a domain in our own PBN network, selected for campaigns targeting Thailand. The link appears on the homepage and inner pages of that domain. $5 per link, minimum 50 links = $250 total.",
     features: [
       "Thai-focused niche targeting across our PBN network",
       "Sitewide sidebar placement on the homepage and inner pages",
@@ -791,7 +791,7 @@ export const SERVICE_PAGES_DATA = [
       },
       {
         q: "What is the minimum order?",
-        a: "The minimum is 50 links at $3 per link, for a $150 minimum order total.",
+        a: "The minimum is 50 links at $5 per link, for a $250 minimum order total.",
       },
     ],
   },

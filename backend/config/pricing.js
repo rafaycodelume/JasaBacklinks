@@ -12,7 +12,7 @@ const SERVICES = {
   rank_first_page: { name: "Rank on First Page Campaign", price: 8.0 },
   custom_seo: { name: "Custom SEO Solutions", price: 4.0 },
   thai_hp_post: { name: "Thai Homepage Backlinks", price: 2.0 },
-  thai_sidebar: { name: "Thai Homepage Sidebar", price: 3.0 },
+  thai_sidebar: { name: "Thai Homepage Sidebar", price: 5.0 },
 };
 
 // Map slugs to IDs so even if frontend sends a slug, backend prices it accurately
