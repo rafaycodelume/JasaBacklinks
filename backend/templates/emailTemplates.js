@@ -225,9 +225,6 @@ const getClientEmailHtml = ({
                 <p style="margin: 0; font-size: 12px; color: #5f6368;">
                   &copy; ${new Date().getFullYear()} Jasa Backlinks | Enterprise Link Infrastructure (DA/DR 50+)
                 </p>
-                <p style="margin: 4px 0 0; font-size: 12px; color: #9aa0a6;">
-                  Powered by <a href="https://seohub.ltd" style="color: #1a73e8; text-decoration: none; font-weight: 600;">Digital Goal</a>
-                </p>
               </td>
             </tr>
 
@@ -443,7 +440,7 @@ const getAdminEmailHtml = ({
             <tr>
               <td align="center" style="background-color: #f8f9fa; padding: 18px 32px; border-top: 1px solid #e8eaed;">
                 <p style="margin: 0; font-size: 12px; color: #5f6368;">
-                  Jasa Backlinks Automated Order Dispatch • Powered by Digital Goal
+                  Jasa Backlinks Automated Order Dispatch
                 </p>
               </td>
             </tr>

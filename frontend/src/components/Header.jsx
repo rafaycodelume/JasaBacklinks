@@ -384,9 +384,6 @@ export default function Header() {
               <span className="text-[20px] sm:text-[21px] font-medium text-[#202124] tracking-[-0.015em] leading-none mt-0.5">
                 Jasa Backlinks
               </span>
-              <span className="text-[9px] font-medium text-[#5f6368] leading-tight tracking-[0.02em]">
-                Powered By <span className="text-[#1a73e8]">Digital Goal</span>
-              </span>
             </span>
           </Link>
 

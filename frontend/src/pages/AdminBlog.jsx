@@ -812,7 +812,7 @@ export default function AdminBlog() {
             </div>
 
             <h2 className="gw-font-display text-[24px] sm:text-[26px] font-medium text-[#202124] mb-1">
-              Digital Goal CMS Login
+              Jasa Backlinks CMS Login
             </h2>
             <p className="text-[13px] text-[#5f6368] mb-6 leading-relaxed">
               Protected by automated IP rate-limiting. Unauthorised publishing
@@ -905,7 +905,7 @@ export default function AdminBlog() {
                   ● Token Verified
                 </span>
                 <span className="text-[11px] text-[#5f6368]">
-                  Digital Goal Publishing Suite
+                  Jasa Backlinks Publishing Suite
                 </span>
               </div>
               <h2 className="gw-font-display text-[20px] sm:text-[23px] font-medium text-[#202124]">

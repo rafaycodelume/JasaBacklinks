@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
       number: "01",
       title: "Overview & Corporate Commitment",
       content: [
-        "Jasa Backlinks, operating as an enterprise SEO brand under Digital Goal ('we', 'our', or 'us'), is committed to protecting the privacy, commercial confidentiality, and campaign data of our clients, SEO agencies, and white-label partners.",
+        "Jasa Backlinks ('we', 'our', or 'us') is committed to protecting the privacy, commercial confidentiality, and campaign data of our clients, SEO agencies, and white-label partners.",
         "This Privacy Policy outlines how we collect, process, store, and safeguard your information when you use our website, interactive bulk cost calculator, multi-gateway checkout system, and campaign onboarding portal.",
       ],
     },
@@ -61,7 +61,7 @@ export default function PrivacyPolicy() {
       number: "06",
       title: "Data Protection & Contact Details",
       content: [
-        "If you have any questions regarding this Privacy Policy, data deletion requests, or agency NDA agreements, please contact our compliance desk at Digital Goal:",
+        "If you have any questions regarding this Privacy Policy, data deletion requests, or agency NDA agreements, please contact our compliance desk at Jasa Backlinks:",
       ],
     },
   ];
@@ -94,7 +94,7 @@ export default function PrivacyPolicy() {
           </h2>
 
           <p className="gw-font-text text-[14px] sm:text-[16.5px] text-[#5f6368] max-w-[660px] mx-auto leading-[1.6]">
-            How Jasa Backlinks and Digital Goal protect your agency identity,
+            How we protect your agency identity,
             target URLs, and payment security with strict white-label
             confidentiality.
           </p>
@@ -198,7 +198,7 @@ export default function PrivacyPolicy() {
                   <div className="mt-4 p-4 rounded-[16px] bg-[#f8fbff] border border-[#d2e3fc] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <span className="block text-[11.5px] font-semibold uppercase text-[#5f6368]">
-                        Digital Goal Privacy & Compliance Desk
+                        Jasa Backlinks Privacy & Compliance Desk
                       </span>
                       <a
                         href="mailto:jasa-backlinks@Jasa_Backlinks.com"

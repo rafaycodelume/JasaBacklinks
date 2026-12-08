@@ -27,7 +27,7 @@ export const FALLBACK_BLOGS = [
       <p>Modern search algorithms evaluate both topical relevance and domain-level trust signals. When your target URL receives a dofollow contextual link directly from the homepage of an aged <strong>Moz DA 50+ and Ahrefs DR 50+</strong> domain, the link equity passes with minimal crawl decay.</p>
       <blockquote>Root-level homepage placements pass up to 4x more direct PageRank equity compared to unlinked inner archive pages.</blockquote>
       <h2>Zero-Footprint Network Architecture</h2>
-      <p>At Jasa Backlinks (operated by Digital Goal), every domain in our inventory is isolated across independent Class-C IP blocks, unique WHOIS records, and custom CMS themes. This ensures 100% natural link velocity for agencies and enterprise brands.</p>
+      <p>Every domain in our inventory is isolated across independent Class-C IP blocks, unique WHOIS records, and custom CMS themes. This supports distinct hosting and site setups for agency and enterprise campaigns.</p>
       <ul>
         <li><strong>Contextual Relevance:</strong> Every placement includes a 400–600 word niche-aligned article.</li>
         <li><strong>Low Outbound Links (OBL):</strong> Strictly capped outbound links preserve maximum PageRank flow.</li>
@@ -335,7 +335,7 @@ export default function Blog() {
               "✓ Lab-Tested Link Strategies",
               "✓ Verified DA/DR 50+ Case Studies",
               "✓ Google.co.id & Global SERPs",
-              "✓ Published by Digital Goal Engineers",
+              "✓ Published by Jasa Backlinks Engineers",
             ].map((pill, i) => (
               <span
                 key={i}
@@ -737,7 +737,7 @@ export default function Blog() {
                   </h2>
                   <p className="text-[13px] text-[#5f6368]">
                     Written and peer-reviewed by technical SEO specialists at
-                    Digital Goal.
+                    Jasa Backlinks.
                   </p>
                 </div>
 

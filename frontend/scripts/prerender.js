@@ -73,7 +73,7 @@ const staticPages = {
   "/": {
     title: "Jasa Backlinks | SEO Link Building Services",
     description:
-      "Scale your Google rankings with Jasa Backlinks (by Digital Goal). Verified DA/DR 50+ Homepage PBN Posts, Sidebar Blogrolls, .ID Regional, and .EDU/.GOV backlinks starting at $1/link.",
+      "Scale your Google rankings with Jasa Backlinks. Verified DA/DR 50+ Homepage PBN Posts, Sidebar Blogrolls, .ID Regional, and .EDU/.GOV backlinks starting at $1/link.",
   },
   "/services": {
     title: "Services | Jasa Backlinks",
@@ -83,7 +83,7 @@ const staticPages = {
   "/about": {
     title: "About | Jasa Backlinks",
     description:
-      "Learn how Jasa Backlinks and Digital Goal engineer footprint-free DA/DR 50+ private link infrastructure for global SEO agencies and enterprise brands.",
+      "Learn how Jasa Backlinks provides DA/DR 50+ private link infrastructure for global SEO agencies and enterprise brands.",
   },
   "/contact": {
     title: "Contact | Jasa Backlinks",
@@ -93,17 +93,17 @@ const staticPages = {
   "/blog": {
     title: "SEO & Authority Link Building Blog | Jasa Backlinks",
     description:
-      "Read technical SEO guides, DA/DR 50+ PBN case studies, .ID regional ranking strategies, and .EDU/.GOV authority insights from Digital Goal.",
+      "Read technical SEO guides, DA/DR 50+ PBN case studies, .ID regional ranking strategies, and .EDU/.GOV authority insights from Jasa Backlinks.",
   },
   "/privacy": {
     title: "Privacy Policy | Jasa Backlinks",
     description:
-      "Read the Jasa Backlinks and Digital Goal Privacy Policy, payment security standards, and strict white-label agency non-disclosure guarantees.",
+      "Read the Jasa Backlinks Privacy Policy, payment security standards, and white-label agency confidentiality terms.",
   },
   "/privacy-policy": {
     title: "Privacy Policy | Jasa Backlinks",
     description:
-      "Read the Jasa Backlinks and Digital Goal Privacy Policy, payment security standards, and strict white-label agency non-disclosure guarantees.",
+      "Read the Jasa Backlinks Privacy Policy, payment security standards, and white-label agency confidentiality terms.",
   },
   "/terms": {
     title: "Terms of Service | Jasa Backlinks",
@@ -252,7 +252,7 @@ function getRouteContent(route) {
         },
         publisher: {
           "@type": "Organization",
-          name: "Jasa Backlinks (Digital Goal)",
+          name: "Jasa Backlinks",
           url: siteUrl,
         },
       },

@@ -9,7 +9,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![Stripe](https://img.shields.io/badge/Stripe-626CD9?style=for-the-badge&logo=Stripe&logoColor=white)
 
-**Portfolio Showcase:** This repository demonstrates the frontend and backend architecture developed for Jasa Backlinks, a premium SEO and link-building brand operating under Digital Goal. It serves as a technical case study of a commercial web application, highlighting the implementation of a real-time cost estimator, a seamless multi-step checkout flow, and automated backend logistics.
+This repository contains the frontend and backend architecture for Jasa Backlinks, including a real-time cost estimator, multi-step checkout flow, and automated backend logistics.
 
 ## Project Overview
 
@@ -69,6 +69,6 @@ PayPal and BoomFi webhook endpoints reject unsigned deliveries. Register `/api/w
 
 ## Developer Note
 
-This application was architected and developed by **Rafay** as part of the digital infrastructure for Digital Goal. It demonstrates full-stack capabilities, particularly in integrating complex third-party payment gateways, managing secure API states, structuring scalable React components, and crafting high-conversion user interfaces.
+This application was architected and developed by **Rafay** as part of the digital infrastructure for Jasa Backlinks. It demonstrates full-stack capabilities, particularly in integrating complex third-party payment gateways, managing secure API states, structuring scalable React components, and crafting high-conversion user interfaces.
 
-_Copyright Digital Goal. The source code is proprietary and showcased strictly for professional portfolio and architectural demonstration purposes._
+_Copyright Jasa Backlinks. The source code is proprietary and showcased strictly for professional portfolio and architectural demonstration purposes._
