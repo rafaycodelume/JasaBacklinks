@@ -691,4 +691,108 @@ export const SERVICE_PAGES_DATA = [
       },
     ],
   },
+  // THAI HOMEPAGE BACKLINKS - PBN
+  {
+    id: "thai_hp_post",
+    slug: "thai-homepage-backlinks",
+    aliases: ["thai-homepage-backlinks", "thai-homepage-post"],
+    category: "standard",
+    categoryLabel: "Our Authority Network (PBN)",
+    name: "Thai Homepage Backlinks",
+    shortSubtitle: "Thai-focused homepage PBN placements",
+    heroHeadline: "Thai-Focused Homepage Backlinks on",
+    heroHighlight: "Our PBN Network.",
+    price: 2.0,
+    unitLabel: "link",
+    minQty: 50,
+    metric: "DA/DR 50+",
+    tlds: ".COM • .NET • .ORG",
+    turnaround: "1–2 Days",
+    badge: "Thai PBN",
+    badgeColor: "bg-[#e8f0fe] text-[#1a73e8]",
+    topAccent: "bg-[#1a73e8]",
+    desc: "A contextual homepage-feed placement on our own PBN network for campaigns targeting Thailand. Your article starts on the site homepage and moves down as newer posts are published, while your link remains in the article. $2 per link, minimum 50 links = $100 total.",
+    features: [
+      "Thai-focused niche targeting across our PBN network",
+      "Contextual article placement on the homepage feed",
+      "DA/DR 50+ network metrics",
+      "White-label delivery report with live placement URLs",
+    ],
+    deliverables: [
+      {
+        title: "Homepage Feed Placement",
+        desc: "Your contextual PBN article starts on the site's homepage feed and moves down naturally as new posts are added.",
+      },
+      {
+        title: "Thailand-Focused Campaign",
+        desc: "Choose this service for backlink placements intended for campaigns targeting Thai audiences and markets.",
+      },
+      {
+        title: "White-Label Report",
+        desc: "Receive live placement URLs and campaign details in a white-label report.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is this a PBN service?",
+        a: "Yes. Thai Homepage Backlinks are placements on our own PBN network.",
+      },
+      {
+        q: "What is the minimum order?",
+        a: "The minimum is 50 links at $2 per link, for a $100 minimum order total.",
+      },
+    ],
+  },
+  // THAI HOMEPAGE SIDEBAR - PBN
+  {
+    id: "thai_sidebar",
+    slug: "thai-homepage-sidebar",
+    aliases: ["thai-homepage-sidebar", "thai-sidebar"],
+    category: "standard",
+    categoryLabel: "Our Authority Network (PBN)",
+    name: "Thai Homepage Sidebar",
+    shortSubtitle: "Thai-focused PBN homepage sidebar links",
+    heroHeadline: "Thai-Focused Homepage Sidebar Link on",
+    heroHighlight: "Our PBN Network.",
+    price: 3.0,
+    unitLabel: "link",
+    minQty: 50,
+    metric: "DA/DR 50+",
+    tlds: ".COM • .NET • .ORG",
+    turnaround: "1–2 Days",
+    badge: "Thai PBN Sidebar",
+    badgeColor: "bg-[#e6f4ea] text-[#1e8e3e]",
+    topAccent: "bg-[#34a853]",
+    desc: "A sitewide sidebar link on a domain in our own PBN network, selected for campaigns targeting Thailand. The link appears on the homepage and inner pages of that domain. $3 per link, minimum 50 links = $150 total.",
+    features: [
+      "Thai-focused niche targeting across our PBN network",
+      "Sitewide sidebar placement on the homepage and inner pages",
+      "DA/DR 50+ network metrics",
+      "White-label delivery report with live placement URLs",
+    ],
+    deliverables: [
+      {
+        title: "Sitewide Sidebar Placement",
+        desc: "Your link is displayed in the sidebar across the homepage and inner pages of each selected PBN domain.",
+      },
+      {
+        title: "Thailand-Focused Campaign",
+        desc: "Choose this service for backlink placements intended for campaigns targeting Thai audiences and markets.",
+      },
+      {
+        title: "White-Label Report",
+        desc: "Receive live placement URLs and campaign details in a white-label report.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is this a PBN service?",
+        a: "Yes. Thai Homepage Sidebar links are placed on our own PBN network.",
+      },
+      {
+        q: "What is the minimum order?",
+        a: "The minimum is 50 links at $3 per link, for a $150 minimum order total.",
+      },
+    ],
+  },
 ];

@@ -66,6 +66,21 @@ const serviceRows = [
       icon: "building",
     },
   ],
+  // Row 4
+  [
+    {
+      label: "Thai Homepage Backlinks",
+      description: "Thai-focused homepage PBN links",
+      to: "/services/thai-homepage-backlinks",
+      icon: "globe",
+    },
+    {
+      label: "Thai Homepage Sidebar",
+      description: "Thai-focused sidebar PBN links",
+      to: "/services/thai-homepage-sidebar",
+      icon: "layout",
+    },
+  ],
 ];
 
 // Featured Flagship Service

@@ -1245,7 +1245,7 @@ function PackageEstimator() {
               <span className="text-[#1a73e8]">SEO package.</span>
             </h2>
             <p className="gw-font-text text-[14.5px] sm:text-[16px] text-[#5f6368] leading-[1.6]">
-              Choose from all 13 services. Guest Posting starts at 1 link (1, 2,
+              Choose from all 15 services. Guest Posting starts at 1 link (1, 2,
               3, 4, 5...), other services start at 50 links (500 for the
               Complete SEO Package), and combine packages in real time.
             </p>
@@ -1308,6 +1308,9 @@ function PackageEstimator() {
                   const isActive = currentQty > 0;
                   const minQty = service.minQty || 50;
                   const isGuest = isGuestPostingService(service.id);
+                  const isThailandIndonesiaSpecific =
+                    service.type === "guest_posting" ||
+                    ["hp_post", "sidebar"].includes(service.id);
                   const qtyStep = getServiceQtyStep(service.id, minQty);
                   const serviceSliderStops = isGuest
                     ? GUEST_POSTING_SLIDER_STOPS
@@ -1377,6 +1380,11 @@ function PackageEstimator() {
                               {service.tag && (
                                 <span className="text-[10px] sm:text-[11px] font-medium bg-[#e8f0fe] text-[#1a73e8] px-1.5 sm:px-2 py-0.5 rounded-md">
                                   {service.tag}
+                                </span>
+                              )}
+                              {isThailandIndonesiaSpecific && (
+                                <span className="text-[10px] sm:text-[11px] font-medium bg-[#fff7e0] text-[#8a5a00] px-1.5 sm:px-2 py-0.5 rounded-md">
+                                  Specific for Thailand &amp; Indonesia
                                 </span>
                               )}
                             </div>

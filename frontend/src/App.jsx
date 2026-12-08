@@ -144,7 +144,7 @@ function RouteTitleManager() {
     "/services": {
       title: "Services | Jasa Backlinks",
       description:
-        "Explore all 13 verified DA/DR 50+ link building services, including Real-Traffic Guest Posting, Homepage PBN Posts, Sidebar Blogrolls, .ID Regional Links, and EDU/GOV backlinks.",
+        "Explore all 15 verified DA/DR 50+ link building services, including Real-Traffic Guest Posting, Homepage PBN Posts, Thai PBN backlinks, Sidebar Blogrolls, .ID Regional Links, and EDU/GOV backlinks.",
     },
     "/services/guest-posting": {
       title: "Premium Guest Posting | DA/DR 30+ to 50+ | Jasa Backlinks",

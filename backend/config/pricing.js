@@ -11,6 +11,8 @@ const SERVICES = {
   complete_seo: { name: "Complete SEO Package", price: 0.5 },
   rank_first_page: { name: "Rank on First Page Campaign", price: 8.0 },
   custom_seo: { name: "Custom SEO Solutions", price: 4.0 },
+  thai_hp_post: { name: "Thai Homepage Backlinks", price: 2.0 },
+  thai_sidebar: { name: "Thai Homepage Sidebar", price: 3.0 },
 };
 
 // Map slugs to IDs so even if frontend sends a slug, backend prices it accurately
@@ -27,6 +29,8 @@ const SLUG_TO_ID_MAP = {
   "complete-seo-package": "complete_seo",
   "rank-on-first-page": "rank_first_page",
   "custom-seo-solutions": "custom_seo",
+  "thai-homepage-backlinks": "thai_hp_post",
+  "thai-homepage-sidebar": "thai_sidebar",
 };
 
 const GUEST_POSTING_ID_PATTERN =
