@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { initializeClarity } from "../utils/clarity";
 
 export default function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
@@ -6,6 +7,7 @@ export default function CookieConsent() {
   useEffect(() => {
     // Check karenge ke user ne pehle se cookies accept ki hain ya nahi
     const cookieConsent = localStorage.getItem("jasa_cookie_consent");
+    if (cookieConsent === "accepted") initializeClarity();
     if (!cookieConsent) {
       // Page load hone ke 1.5 second baad smoothly popup show karne ke liye
       const timer = setTimeout(() => setIsVisible(true), 1500);
@@ -15,6 +17,7 @@ export default function CookieConsent() {
 
   const handleAccept = () => {
     localStorage.setItem("jasa_cookie_consent", "accepted");
+    initializeClarity();
     setIsVisible(false);
   };
 
