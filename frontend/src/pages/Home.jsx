@@ -2029,10 +2029,14 @@ function PackageEstimator() {
             </button>
             <button
               type="button"
-              onClick={handleStripeCheckoutClick}
+              onClick={() =>
+                document
+                  .getElementById("order-summary-card")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
               className="gw-font-display text-[13px] font-medium bg-[#1a73e8] hover:bg-[#1557b0] text-white px-4 py-2 rounded-full shadow-sm transition-colors"
             >
-              Checkout
+              Pay options
             </button>
           </div>
         </div>

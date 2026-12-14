@@ -2102,11 +2102,15 @@ export default function Services() {
               </button>
               <button
                 type="button"
-                onClick={() => openStripeCheckoutModal(checkoutCart)}
+                onClick={() =>
+                  document
+                    .getElementById("campaign-checkout-dock")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
                 className="px-3 sm:px-4 py-2.5 rounded-full bg-[#1a73e8] text-white text-[11px] sm:text-[12.5px] font-semibold shadow-sm whitespace-nowrap"
               >
-                <span className="sm:hidden">Checkout</span>
-                <span className="hidden sm:inline">Checkout Now →</span>
+                <span className="sm:hidden">Pay options</span>
+                <span className="hidden sm:inline">View Payment Options →</span>
               </button>
             </div>
           </div>
