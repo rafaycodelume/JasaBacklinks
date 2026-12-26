@@ -39,6 +39,8 @@ const OrderSchema = new mongoose.Schema(
       notes: { type: String, default: "" },
     },
     emailsDispatched: { type: Boolean, default: false },
+    customerEmailDispatched: { type: Boolean, default: false },
+    adminEmailDispatched: { type: Boolean, default: false },
     paidAt: { type: Date },
     createdAt: { type: Date, default: Date.now },
   },

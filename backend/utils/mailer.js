@@ -30,6 +30,9 @@ function getSmtpTransporter() {
       port,
       secure: port === 465,
       requireTLS: port === 587,
+      connectionTimeout: 15000,
+      greetingTimeout: 15000,
+      socketTimeout: 15000,
       auth: { user, pass },
     });
   }
@@ -37,29 +40,27 @@ function getSmtpTransporter() {
 }
 
 async function sendMail({ from, to, replyTo, subject, html }) {
-  const transporter = getSmtpTransporter();
-  if (transporter) {
-    await transporter.sendMail({ from, to, replyTo, subject, html });
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (apiKey) {
+    await axios.post(
+      RESEND_API_URL,
+      { from, to, reply_to: replyTo, subject, html },
+      {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        timeout: 15000,
+      },
+    );
     return;
   }
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
-    throw new Error(
-      "Email is not configured. Set Google Workspace SMTP credentials or RESEND_API_KEY.",
-    );
+  const transporter = getSmtpTransporter();
+  if (!transporter) {
+    throw new Error("Email is not configured. Set SMTP credentials or RESEND_API_KEY.");
   }
-
-  await axios.post(
-    RESEND_API_URL,
-    { from, to, reply_to: replyTo, subject, html },
-    {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-    },
-  );
+  await transporter.sendMail({ from, to, replyTo, subject, html });
 }
 
 async function sendOrderEmailsIfReady(orderDoc) {
@@ -78,25 +79,42 @@ async function sendOrderEmailsIfReady(orderDoc) {
     packages: orderDoc.packages,
   };
 
-  await Promise.all([
-    sendMail({
+  const messages = [
+    ["customerEmailDispatched", {
       from: senderEmail,
       to: orderDoc.customer.email,
       replyTo: senderEmail,
       subject: `Order received — ${orderDoc.transactionId}`,
       html: getClientEmailHtml(emailData),
-    }),
-    sendMail({
+    }],
+    ["adminEmailDispatched", {
       from: senderEmail,
       to: adminEmail,
       replyTo: orderDoc.customer.email,
       subject: `New paid order — ${orderDoc.transactionId}`,
       html: getAdminEmailHtml(emailData),
-    }),
-  ]);
+    }],
+  ];
 
-  orderDoc.emailsDispatched = true;
+  for (const [flag, message] of messages) {
+    if (orderDoc[flag]) continue;
+    try {
+      await sendMail(message);
+      orderDoc[flag] = true;
+      await orderDoc.save();
+    } catch (error) {
+      console.error("Order email delivery failed", {
+        orderId: orderDoc.id,
+        recipient: flag,
+        code: error.code || error.response?.status || error.name,
+      });
+    }
+  }
+  orderDoc.emailsDispatched = Boolean(
+    orderDoc.customerEmailDispatched && orderDoc.adminEmailDispatched
+  );
   await orderDoc.save();
+  return orderDoc.emailsDispatched;
 }
 
 function escapeHtml(value = "") {

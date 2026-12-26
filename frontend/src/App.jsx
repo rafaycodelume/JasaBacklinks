@@ -30,6 +30,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const AdminBlog = lazy(() => import("./pages/AdminBlog"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
 
 const SITE_URL =
   import.meta.env.VITE_SITE_URL || "https://www.jasabacklinks.net";
@@ -189,6 +190,11 @@ function RouteTitleManager() {
     "/admin": {
       title: "Admin Blog CMS | Jasa Backlinks",
       description: "Jasa Backlinks Administrator Content Management Portal.",
+      noindex: true,
+    },
+    "/dashboard": {
+      title: "Orders Dashboard | Jasa Backlinks",
+      description: "Jasa Backlinks admin orders dashboard.",
       noindex: true,
     },
   };
@@ -459,6 +465,7 @@ export default function App() {
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/admin" element={<AdminBlog />} />
+                <Route path="/dashboard" element={<Dashboard />} />
               </Routes>
             </Suspense>
           </main>

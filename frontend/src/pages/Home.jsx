@@ -27,7 +27,7 @@ import {
 const STRIPE_PUBLIC_KEY =
   import.meta.env.VITE_STRIPE_PUBLIC_KEY || "pk_test_placeholder";
 const PAYPAL_CLIENT_ID = import.meta.env.VITE_PAYPAL_CLIENT_ID || "test";
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+const BACKEND_URL = import.meta.env.PROD ? "" : import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
 
 function readBoomFiReturnState() {
   const params = new URLSearchParams(window.location.search);
@@ -1121,6 +1121,11 @@ function PackageEstimator() {
         axios.post(`${BACKEND_URL}/api/create-stripe-intent`, { cart }),
         getStripePromise(),
       ]);
+      try {
+        savePendingPayment({ cart, serviceId: "home", gateway: "stripe", transactionId: data.paymentIntentId, status: "pending" });
+      } catch (error) {
+        console.error("Could not save card payment recovery state:", error);
+      }
       setClientSecret(data.clientSecret);
       setIsStripeModalOpen(true);
       document.body.style.overflow = "hidden";

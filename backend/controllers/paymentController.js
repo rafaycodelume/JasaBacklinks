@@ -296,6 +296,61 @@ exports.getPaymentSession = async (req, res) => {
       return res.status(404).json({ error: "Order session not found." });
     }
 
+    // A customer may close the tab before the Stripe success callback or webhook.
+    if (
+      stripe &&
+      orderDoc.status === "pending_payment" &&
+      orderDoc.paymentMethod === "Credit / Debit Card"
+    ) {
+      const payment = await stripe.paymentIntents.retrieve(orderDoc.gatewayOrderId);
+      if (
+        payment.status === "succeeded" &&
+        payment.amount === orderDoc.totalCents &&
+        payment.currency === "usd"
+      ) {
+        const updated = await Order.updateOne(
+          { id: orderDoc.id, status: "pending_payment" },
+          { $set: { status: "paid_pending_details", paidAt: new Date() } }
+        );
+        if (updated.modifiedCount) {
+          orderDoc.status = "paid_pending_details";
+        } else {
+          const current = await Order.findOne({ id: orderDoc.id }).select("status").lean();
+          if (current) orderDoc.status = current.status;
+        }
+      }
+    }
+
+    if (
+      orderDoc.status === "pending_payment" &&
+      orderDoc.paymentMethod === "PayPal Checkout"
+    ) {
+      const accessToken = await getPayPalAccessToken();
+      const response = await axios.get(
+        `${PAYPAL_API_BASE}/v2/checkout/orders/${encodeURIComponent(orderDoc.gatewayOrderId)}`,
+        { headers: { Authorization: `Bearer ${accessToken}` }, timeout: 15000 }
+      );
+      const capture = response.data?.purchase_units?.[0]?.payments?.captures?.[0];
+      if (
+        response.data?.status === "COMPLETED" &&
+        capture?.status === "COMPLETED" &&
+        capture.amount?.currency_code === "USD" &&
+        Math.round(Number(capture.amount?.value) * 100) === orderDoc.totalCents
+      ) {
+        const updated = await Order.updateOne(
+          { id: orderDoc.id, status: "pending_payment" },
+          { $set: { transactionId: capture.id, status: "paid_pending_details", paidAt: new Date() } }
+        );
+        if (updated.modifiedCount) {
+          orderDoc.transactionId = capture.id;
+          orderDoc.status = "paid_pending_details";
+        } else {
+          const current = await Order.findOne({ id: orderDoc.id }).select("transactionId status").lean();
+          if (current) Object.assign(orderDoc, current);
+        }
+      }
+    }
+
     return res.json({
       transactionId: orderDoc.transactionId,
       status: orderDoc.status,
